@@ -1,0 +1,187 @@
+---
+import { SITE, NAVIGATION } from '../config/site';
+---
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-top">
+      <a href="/" class="footer-wordmark">Bela Negara<span aria-hidden="true">.</span></a>
+      <p class="footer-tagline">{SITE.tagline}</p>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="footer-label">Publikasi</span>
+        <p class="footer-campaign">Kampanye edukasi Bela Negara {SITE.year}</p>
+        <p class="footer-disclaimer">
+          Website ini merupakan proyek edukasi mahasiswa dan bukan situs resmi pemerintah maupun UPN Veteran Jawa Timur.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Navigasi footer">
+        <span class="footer-label">Navigasi</span>
+        <ul class="footer-list">
+          {NAVIGATION.map((item) => (
+            <li><a href={item.href} class="footer-link">{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="footer-author">
+        <span class="footer-label">Informasi</span>
+        <ul class="footer-list">
+          <li>Penulis: {SITE.author.name}</li>
+          <li>Program studi: {SITE.author.program}</li>
+          <li>Institusi: {SITE.author.institution}</li>
+          <li>Tahun: {SITE.year}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {SITE.year} {SITE.name}</span>
+      <span>5 Nilai. 5 Perspektif. Satu Indonesia.</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-cream-bg);
+    border-top: 1px solid var(--color-text-black);
+    padding: var(--space-12) var(--space-6) var(--space-6);
+    margin-top: var(--space-16);
+  }
+
+  .footer-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+
+  .footer-top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--color-border-light);
+    margin-bottom: var(--space-8);
+  }
+
+  .footer-wordmark {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--color-text-black);
+    text-decoration: none;
+  }
+
+  .footer-wordmark span {
+    color: var(--color-primary-red);
+  }
+
+  .footer-tagline {
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted-gray);
+    margin: 0;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .footer-label {
+    display: block;
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-primary-red);
+    margin-bottom: var(--space-3);
+  }
+
+  .footer-campaign {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-text-black);
+    margin: 0 0 var(--space-3);
+  }
+
+  .footer-disclaimer {
+    font-family: var(--font-interface);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: var(--color-muted-gray);
+    margin: 0;
+    max-width: 30em;
+  }
+
+  .footer-list {
+    font-family: var(--font-interface);
+    font-size: var(--text-interface);
+    line-height: 1.8;
+    color: var(--color-muted-gray);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-link {
+    color: var(--color-text-black);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .footer-link:hover {
+    color: var(--color-primary-red);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-top: var(--space-12);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-light);
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted-gray);
+  }
+
+  @media (min-width: 640px) {
+    .footer-top {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .footer-bottom {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .footer {
+      padding-left: var(--space-8);
+      padding-right: var(--space-8);
+    }
+
+    .footer-grid {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr);
+      gap: var(--space-16);
+    }
+  }
+</style>

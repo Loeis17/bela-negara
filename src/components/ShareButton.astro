@@ -1,0 +1,105 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div class="share-button" id="shareButton">
+  <button class="share-btn" id="shareBtn" aria-label="Bagikan artikel">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <circle cx="18" cy="5" r="3"></circle>
+      <circle cx="6" cy="12" r="3"></circle>
+      <circle cx="18" cy="19" r="3"></circle>
+      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+    </svg>
+    <span>Bagikan</span>
+  </button>
+  <button class="copy-btn" id="copyBtn" aria-label="Salin tautan">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+    </svg>
+    <span>Salin tautan</span>
+  </button>
+</div>
+
+<style>
+  .share-button {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .share-btn,
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-5, 1.25rem);
+    background: transparent;
+    border: 1px solid var(--color-text-black);
+    color: var(--color-text-black);
+    font-family: var(--font-interface);
+    font-size: var(--text-meta);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .share-btn:hover,
+  .copy-btn:hover {
+    background: var(--color-text-black);
+    color: var(--color-cream-bg);
+  }
+
+  .share-btn:active,
+  .copy-btn:active {
+    transform: translateY(1px);
+  }
+
+  .share-btn svg,
+  .copy-btn svg {
+    color: currentColor;
+  }
+</style>
+
+<script define:vars={{ title }}>
+  const shareBtn = document.getElementById('shareBtn');
+  const copyBtn = document.getElementById('copyBtn');
+
+  if (shareBtn) {
+    shareBtn.addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: title,
+            url: window.location.href,
+          });
+        } catch (err) {
+          console.error('Share error:', err);
+        }
+      } else {
+        copyLink();
+      }
+    });
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', copyLink);
+  }
+
+  function copyLink() {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url).then(() => {
+      const originalText = copyBtn.textContent;
+      copyBtn.textContent = 'Tersalin';
+      setTimeout(() => {
+        copyBtn.textContent = originalText;
+      }, 2000);
+    }).catch(err => console.error('Copy error:', err));
+  }
+</script>

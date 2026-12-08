@@ -1,16 +1,697 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import EditorialImage from '../components/EditorialImage.astro';
+import { SITE } from '../config/site';
+import { getCollection } from 'astro:content';
+import '../styles/global.css';
+
+const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
+const lead = articles[0];
+const rest = articles.slice(1);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title={SITE.name} description="Publikasi editorial tentang lima nilai Bela Negara, dibaca lewat kehidupan sehari-hari mahasiswa Indonesia.">
+  <Header />
+
+  <main id="main-content">
+    <!-- Opening spread -->
+    <section class="lead">
+      <div class="lead-grid">
+        <article class="lead-story">
+          <div class="lead-kicker">
+            <span class="lead-number">{String(lead.data.fundamentalValueNumber).padStart(2, '0')}</span>
+            <span class="lead-value">{lead.data.fundamentalValue}</span>
+          </div>
+
+          <a href={`/artikel/${lead.id}/`} class="lead-link">
+            <h1 class="lead-title">{lead.data.title}</h1>
+            <p class="lead-deck">{lead.data.subtitle}</p>
+          </a>
+
+          <div class="lead-plate">
+            <a href={`/artikel/${lead.id}/`} class="lead-plate-link" tabindex="-1" aria-hidden="true">
+              <EditorialImage
+                src={`/images/artikel-${String(lead.data.fundamentalValueNumber).padStart(2, '0')}.jpg`}
+                alt=""
+                number={lead.data.fundamentalValueNumber}
+                label={lead.data.fundamentalValue}
+                variant="hero"
+              />
+            </a>
+          </div>
+
+          <div class="lead-foot">
+            <span class="lead-author">Teks oleh {SITE.author.name}</span>
+            <span class="lead-divider" aria-hidden="true">/</span>
+            <span>{lead.data.readingTime}</span>
+            <a href={`/artikel/${lead.id}/`} class="lead-cta">Baca cerita →</a>
+          </div>
+        </article>
+
+        <aside class="lead-aside" aria-label="Pengantar edisi">
+          <div class="edition-note">
+            <span class="edition-label">Edisi 01 · {SITE.year}</span>
+            <p class="edition-text">
+              {SITE.editionTitle}: {SITE.campaignTagline}
+            </p>
+          </div>
+
+          <div class="contents">
+            <span class="contents-label">Lima perspektif dalam edisi ini</span>
+            <ol class="contents-list">
+              {articles.map((article) => (
+                <li class={`contents-item ${article.id === lead.id ? 'is-lead' : ''}`}>
+                  <a href={`/artikel/${article.id}/`} class="contents-link">
+                    <span class="contents-number">{String(article.data.fundamentalValueNumber).padStart(2, '0')}</span>
+                    <span class="contents-body">
+                      <span class="contents-title">{article.data.title}</span>
+                      <span class="contents-value">{article.data.fundamentalValue}</span>
+                    </span>
+                    <span class="contents-time">{article.data.readingTime}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Feature rows -->
+    <section class="stories" aria-labelledby="stories-heading">
+      <div class="stories-header">
+        <h2 class="stories-heading" id="stories-heading">Lima tulisan, lima perspektif</h2>
+        <div class="stories-intro-wrap">
+          <p class="stories-intro">
+            Setiap nilai dibaca sebagai praktik, bukan hafalan. Empat cerita berikut melanjutkan edisi ini.
+          </p>
+          <a href="/artikel/" class="stories-link">Daftar isi lengkap →</a>
+        </div>
+      </div>
+
+      <div class="story-list">
+        {rest.map((article, index) => (
+          <article class={`story-row ${index % 2 === 1 ? 'story-row--flip' : ''}`}>
+            <a href={`/artikel/${article.id}/`} class="story-link">
+              <div class="story-figure">
+                <EditorialImage
+                  src={`/images/artikel-${String(article.data.fundamentalValueNumber).padStart(2, '0')}.jpg`}
+                  alt={article.data.coverAlt}
+                  number={article.data.fundamentalValueNumber}
+                  label={article.data.fundamentalValue}
+                  variant="cover"
+                />
+              </div>
+
+              <div class="story-content">
+                <div class="story-meta">
+                  <span class="story-number">{String(article.data.fundamentalValueNumber).padStart(2, '0')}</span>
+                  <span class="story-value">{article.data.fundamentalValue}</span>
+                </div>
+                <h3 class="story-title">{article.data.title}</h3>
+                <p class="story-deck">{article.data.subtitle}</p>
+                <div class="story-foot">
+                  <span class="story-read">{article.data.readingTime}</span>
+                  <span class="story-cta" aria-hidden="true">Baca artikel →</span>
+                </div>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Pull quote -->
+    <section class="quote-band" aria-label="Kutipan">
+      <div class="quote-inner">
+        <p class="quote-text">“Pengetahuan adalah senjata terbaik.”</p>
+        <p class="quote-source">Dari artikel 01 — Bela Negara Tidak Harus Mengangkat Senjata</p>
+      </div>
+    </section>
+
+    <!-- Colophon strip -->
+    <section class="colophon-strip">
+      <div class="colophon-inner">
+        <div class="colophon-note">
+          <span class="colophon-label">Tentang publikasi</span>
+          <p class="colophon-text">
+            Proyek edukasi mandiri SiOBEL Bela Negara, UPN Veteran Jawa Timur. Bukan situs resmi pemerintah.
+          </p>
+        </div>
+        <a href="/tentang/" class="colophon-link">Tentang kampanye →</a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  /* ---------- Opening spread ---------- */
+  .lead {
+    padding: var(--space-8) var(--space-6) var(--space-16);
+  }
+
+  .lead-grid {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+
+  @media (min-width: 1024px) {
+    .lead-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      grid-template-areas:
+        "story aside"
+        "plate aside";
+      column-gap: var(--space-16);
+      row-gap: var(--space-6);
+      align-items: start;
+    }
+
+    .lead-story { grid-area: story; }
+    .lead-plate { grid-area: plate; margin-top: 0; }
+    .lead-aside { grid-area: aside; }
+  }
+
+  .lead-kicker {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 2px solid var(--color-text-black);
+    margin-bottom: var(--space-4);
+  }
+
+  .lead-number {
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-primary-red);
+  }
+
+  .lead-value {
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .lead-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .lead-link .lead-deck {
+    margin-bottom: 0;
+  }
+
+  .lead-plate {
+    margin-top: var(--space-2);
+    transition: opacity var(--transition-normal);
+  }
+
+  .lead-link:hover .lead-plate {
+    opacity: 0.92;
+  }
+
+  .lead-plate:hover {
+    opacity: 0.92;
+  }
+
+  .lead-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.25rem, 5.2vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    margin: 0 0 var(--space-5, 1.25rem);
+    text-wrap: balance;
+    transition: color var(--transition-fast);
+  }
+
+  .lead-link:hover .lead-title {
+    color: var(--color-primary-red);
+  }
+
+  .lead-deck {
+    font-family: var(--font-body);
+    font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+    line-height: 1.5;
+    color: var(--color-muted-gray);
+    margin: 0 0 var(--space-6);
+    max-width: 34em;
+  }
+
+  .lead-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border-light);
+    font-family: var(--font-interface);
+    font-size: var(--text-meta);
+    color: var(--color-muted-gray);
+  }
+
+  .lead-divider {
+    color: var(--color-border-light);
+  }
+
+  .lead-cta {
+    margin-left: auto;
+    color: var(--color-text-black);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-text-black);
+    padding-bottom: 1px;
+  }
+
+  .lead-cta:hover {
+    color: var(--color-primary-red);
+    border-color: var(--color-primary-red);
+  }
+
+  .lead-plate-link {
+    display: block;
+  }
+
+  /* Edition note + contents */
+  .lead-aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    border-top: 2px solid var(--color-text-black);
+    padding-top: var(--space-4);
+  }
+
+  .edition-label {
+    display: block;
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-primary-red);
+    margin-bottom: var(--space-3);
+  }
+
+  .edition-text {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    margin: 0;
+    color: var(--color-text-black);
+  }
+
+  .contents-label {
+    display: block;
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-text-black);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .contents-list {
+    counter-reset: none;
+  }
+
+  .contents-item {
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .contents-link {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr auto;
+    gap: var(--space-3);
+    align-items: baseline;
+    padding: var(--space-3) 0;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .contents-number {
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-muted-gray);
+  }
+
+  .contents-item.is-lead .contents-number {
+    color: var(--color-primary-red);
+  }
+
+  .contents-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .contents-title {
+    font-family: var(--font-heading);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.32;
+    text-wrap: balance;
+  }
+
+  .contents-value {
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    color: var(--color-muted-gray);
+  }
+
+  .contents-time {
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    color: var(--color-muted-gray);
+    white-space: nowrap;
+  }
+
+  .contents-link:hover .contents-title {
+    color: var(--color-primary-red);
+  }
+
+  /* ---------- Feature rows ---------- */
+  .stories {
+    border-top: 1px solid var(--color-text-black);
+    padding: var(--space-16) var(--space-6) var(--space-8);
+    background: var(--color-surface-white);
+  }
+
+  .stories-header {
+    max-width: var(--max-width);
+    margin: 0 auto var(--space-12);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    align-items: end;
+  }
+
+  .stories-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .stories-intro {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--color-muted-gray);
+    margin: 0;
+    max-width: 30em;
+  }
+
+  .stories-intro-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    align-items: flex-start;
+  }
+
+  .stories-link {
+    font-family: var(--font-interface);
+    font-size: var(--text-meta);
+    font-weight: 600;
+    color: var(--color-text-black);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-text-black);
+    padding-bottom: 1px;
+  }
+
+  .stories-link:hover {
+    color: var(--color-primary-red);
+    border-color: var(--color-primary-red);
+  }
+
+  .story-list {
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+
+  .story-row {
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .story-row:last-child {
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .story-link {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    padding: var(--space-8) 0;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .story-figure {
+    max-width: 26rem;
+  }
+
+  .story-meta {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  .story-number {
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-primary-red);
+  }
+
+  .story-value {
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted-gray);
+  }
+
+  .story-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.625rem, 3vw, 2.375rem);
+    font-weight: 500;
+    line-height: 1.14;
+    letter-spacing: -0.015em;
+    margin: 0 0 var(--space-3);
+    max-width: 18em;
+    text-wrap: balance;
+  }
+
+  .story-link:hover .story-title {
+    color: var(--color-primary-red);
+  }
+
+  .story-deck {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--color-muted-gray);
+    margin: 0 0 var(--space-4);
+    max-width: 34em;
+  }
+
+  .story-foot {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    font-family: var(--font-interface);
+    font-size: var(--text-meta);
+    color: var(--color-muted-gray);
+  }
+
+  .story-read {
+    padding-right: var(--space-4);
+    border-right: 1px solid var(--color-border-light);
+  }
+
+  .story-cta {
+    color: var(--color-text-black);
+    font-weight: 600;
+    border-bottom: 1px solid var(--color-text-black);
+    padding-bottom: 1px;
+  }
+
+  .story-link:hover .story-cta {
+    color: var(--color-primary-red);
+    border-color: var(--color-primary-red);
+  }
+
+  /* ---------- Quote ---------- */
+  .quote-band {
+    padding: var(--space-24) var(--space-6);
+    background: var(--color-cream-bg);
+  }
+
+  .quote-inner {
+    max-width: 56rem;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    border-top: 2px solid var(--color-text-black);
+    border-bottom: 1px solid var(--color-text-black);
+    padding: var(--space-12) 0;
+  }
+
+  .quote-text {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.16;
+    letter-spacing: -0.015em;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  .quote-source {
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    line-height: 1.6;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted-gray);
+    margin: 0;
+    align-self: end;
+  }
+
+  @media (min-width: 900px) {
+    .quote-inner {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+      gap: var(--space-12);
+      align-items: end;
+    }
+  }
+
+  /* ---------- Colophon strip ---------- */
+  .colophon-strip {
+    padding: 0 var(--space-6) var(--space-16);
+  }
+
+  .colophon-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-6) 0;
+    border-top: 1px solid var(--color-border-light);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .colophon-note {
+    max-width: 40em;
+  }
+
+  .colophon-label {
+    display: block;
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-primary-red);
+    margin-bottom: var(--space-2);
+  }
+
+  .colophon-text {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text-black);
+    margin: 0;
+    max-width: 40em;
+  }
+
+  .colophon-link {
+    font-family: var(--font-interface);
+    font-size: var(--text-meta);
+    font-weight: 600;
+    color: var(--color-text-black);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-text-black);
+    padding-bottom: 1px;
+    white-space: nowrap;
+  }
+
+  .colophon-link:hover {
+    color: var(--color-primary-red);
+    border-color: var(--color-primary-red);
+  }
+
+  @media (min-width: 768px) {
+    .lead {
+      padding: var(--space-12) var(--space-8) var(--space-24);
+    }
+
+    .stories {
+      padding: var(--space-24) var(--space-8) var(--space-12);
+    }
+
+    .stories-header {
+      grid-template-columns: 1fr auto;
+      gap: var(--space-12);
+    }
+
+    .story-link {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--space-12);
+      align-items: start;
+      padding: var(--space-12) 0;
+    }
+
+    .story-row--flip .story-figure {
+      order: 2;
+    }
+
+    .story-figure {
+      max-width: none;
+    }
+
+    .colophon-inner {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .lead-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: var(--space-16);
+    }
+
+    .lead-aside {
+      padding-top: var(--space-4);
+    }
+  }
+</style>

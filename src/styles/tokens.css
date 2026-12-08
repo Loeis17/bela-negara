@@ -1,0 +1,92 @@
+/* Design Tokens — Bela Negara Editorial */
+
+:root {
+  /* Core Palette */
+  --color-primary-red: #bb0a1e;
+  --color-accent-navy: #001a2e;
+  --color-cream-bg: #fef9f3;
+  --color-text-black: #0f0f0f;
+  --color-muted-gray: #6b6560;
+  --color-accent-brass: #a68a4a;
+  --color-surface-white: #ffffff;
+  --color-border-light: #e8e3d8;
+  
+  /* Article-Specific Accents */
+  --color-article-1: #bb0a1e;
+  --color-article-2: #001a2e;
+  --color-article-3: #bb0a1e;
+  --color-article-4: #8b5e3c;
+  --color-article-5: #001a2e;
+  
+  /* Typography — self-hosted editorial pairing */
+  --font-heading: 'Newsreader', 'Iowan Old Style', 'Georgia', serif;
+  --font-body: 'Source Serif 4', 'Georgia', serif;
+  --font-interface: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Font Weights */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-black: 800;
+  
+  /* Type Scale */
+  --text-hero: clamp(3rem, 6vw, 5rem);
+  --text-display: clamp(2rem, 4vw, 3.5rem);
+  --text-h1: clamp(2rem, 3.5vw, 3rem);
+  --text-h2: clamp(1.5rem, 2.5vw, 2rem);
+  --text-h3: clamp(1.25rem, 2vw, 1.5rem);
+  --text-body: clamp(1.0625rem, 1.6vw, 1.125rem);
+  --text-interface: 0.9375rem;
+  --text-meta: 0.8125rem;
+  --text-small: 0.75rem;
+  
+  /* Line Heights */
+  --leading-display: 1.15;
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.75;
+  --leading-loose: 1.9;
+  
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  
+  /* Layout */
+  --max-width: 80rem;
+  --content-width: 45rem;
+  --reading-width: 40rem;
+  --mobile-width: 390px;
+  
+  /* Border Radius */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-normal: 0ms;
+  }
+}

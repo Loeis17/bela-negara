@@ -1,0 +1,51 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  
+  return articles.map(article => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+
+// Use official render API
+const { Content, headings } = await render(article);
+
+// Calculate reading time from word count
+function calculateReadingTime(headings: any[], body: string): string {
+  // Extract text from markdown (rough estimate)
+  const text = body.replace(/[#*`\[\]()]/g, '').trim();
+  const words = text.split(/\s+/).length;
+  const minutes = Math.ceil(words / 200); // 200 words per minute
+  return `${minutes} menit`;
+}
+
+// Get reading time
+const readingTime = article.data.readingTime;
+---
+
+<ArticleLayout
+  title={article.data.title}
+  subtitle={article.data.subtitle}
+  fundamentalValue={article.data.fundamentalValue}
+  fundamentalValueNumber={article.data.fundamentalValueNumber}
+  readingTime={readingTime}
+  publishDate={undefined}
+  description={article.data.subtitle}
+  slug={article.id}
+  headings={headings}
+  coverAlt={article.data.coverAlt}
+  imageCaption={article.data.imageCaption}
+  imageCreator={article.data.imageCreator}
+  imageDate={article.data.imageDate}
+  imageLicense={article.data.imageLicense}
+  imageSource={article.data.imageSource}
+  imageLicenseUrl={article.data.imageLicenseUrl}
+>
+  <Content />
+</ArticleLayout>

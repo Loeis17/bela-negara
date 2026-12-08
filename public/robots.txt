@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap - configured via SITE_URL environment variable
+# Sitemap: ${SITE_URL}/sitemap-index.xml

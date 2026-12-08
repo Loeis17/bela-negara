@@ -1,0 +1,374 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ArticleHeader from '../components/ArticleHeader.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import ReadingProgress from '../components/ReadingProgress.astro';
+import ShareButton from '../components/ShareButton.astro';
+import EditorialImage from '../components/EditorialImage.astro';
+import '../styles/global.css';
+import '../styles/article.css';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  title: string;
+  subtitle: string;
+  fundamentalValue: string;
+  fundamentalValueNumber: number;
+  readingTime: string;
+  publishDate?: string;
+  description?: string;
+  slug: string;
+  headings?: Array<{ depth: number; slug: string; text: string }>;
+  coverAlt?: string;
+  imageCaption?: string;
+  imageCreator?: string;
+  imageDate?: string;
+  imageLicense?: string;
+  imageSource?: string;
+  imageLicenseUrl?: string;
+}
+
+const { title, subtitle, fundamentalValue, fundamentalValueNumber, readingTime, publishDate, description, slug, coverAlt, imageCaption, imageCreator, imageDate, imageLicense, imageSource, imageLicenseUrl } = Astro.props;
+
+const headings = Astro.props.headings || [];
+
+const allArticles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
+const currentIndex = allArticles.findIndex(article => article.id === slug);
+const prevArticle = currentIndex > 0 ? allArticles[currentIndex - 1] : null;
+const nextArticle = currentIndex < allArticles.length - 1 ? allArticles[currentIndex + 1] : null;
+
+const accentColors: Record<number, string> = {
+  1: 'var(--color-article-1)',
+  2: 'var(--color-article-2)',
+  3: 'var(--color-article-3)',
+  4: 'var(--color-article-4)',
+  5: 'var(--color-article-5)',
+};
+const accentColor = accentColors[fundamentalValueNumber] || 'var(--color-primary-red)';
+
+const issueNumber = String(fundamentalValueNumber).padStart(2, '0');
+---
+
+<BaseLayout title={title} description={description || subtitle}>
+  <ReadingProgress />
+  <Header />
+
+  <main id="main-content" style={`--accent: ${accentColor}`}>
+    <ArticleHeader
+      title={title}
+      subtitle={subtitle}
+      fundamentalValue={fundamentalValue}
+      fundamentalValueNumber={fundamentalValueNumber}
+      readingTime={readingTime}
+      publishDate={publishDate}
+    />
+
+    <figure class="article-cover">
+      <EditorialImage
+        src={`/images/artikel-${issueNumber}.jpg`}
+        alt={coverAlt || `Ilustrasi untuk artikel ${title}`}
+        number={fundamentalValueNumber}
+        label={fundamentalValue}
+        variant="cover"
+      />
+      <figcaption>
+        <div class="caption-text">
+          <span class="caption-label">Foto</span>
+          <span class="caption-description">{imageCaption || coverAlt || title}</span>
+        </div>
+        {imageCreator || imageSource ? (
+          <div class="caption-attribution">
+            {imageCreator && <span class="attribution-creator">{imageCreator}</span>}
+            {imageDate && <span class="attribution-date">{imageDate}</span>}
+            {imageLicense && <span class="attribution-license">{imageLicense}</span>}
+            {imageSource && (
+              <a href={imageSource} class="attribution-source" target="_blank" rel="noopener noreferrer">
+                Sumber
+              </a>
+            )}
+            {imageLicenseUrl && (
+              <a href={imageLicenseUrl} class="attribution-license-link" target="_blank" rel="noopener noreferrer">
+                Lihat lisensi
+              </a>
+            )}
+          </div>
+        ) : null}
+      </figcaption>
+    </figure>
+
+    <div class="article-layout">
+      <TableOfContents headings={headings} />
+      <article class="article-body">
+        <span class="body-kicker">Bagian {String(fundamentalValueNumber).padStart(2, '0')} · {fundamentalValue}</span>
+        <slot />
+      </article>
+    </div>
+
+    <footer class="article-footer">
+      <div class="article-footer-container">
+        <div class="article-endmark" aria-hidden="true">■</div>
+
+        <div class="article-actions">
+          <span class="actions-label">Bagikan artikel ini</span>
+          <ShareButton title={title} />
+        </div>
+
+        <nav class="article-navigation" aria-label="Navigasi artikel">
+          {prevArticle ? (
+            <a href={`/artikel/${prevArticle.id}/`} class="article-nav-link prev">
+              <span class="nav-label">Sebelumnya · Bagian {String(prevArticle.data.fundamentalValueNumber).padStart(2, '0')}</span>
+              <span class="nav-title">{prevArticle.data.title}</span>
+            </a>
+          ) : <span class="nav-spacer" aria-hidden="true" />}
+          {nextArticle ? (
+            <a href={`/artikel/${nextArticle.id}/`} class="article-nav-link next">
+              <span class="nav-label">Selanjutnya · Bagian {String(nextArticle.data.fundamentalValueNumber).padStart(2, '0')}</span>
+              <span class="nav-title">{nextArticle.data.title}</span>
+            </a>
+          ) : <span class="nav-spacer" aria-hidden="true" />}
+        </nav>
+
+        <div class="article-back">
+          <a href="/artikel/" class="back-link">Kembali ke daftar artikel</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  /* Cover */
+  .article-cover {
+    max-width: var(--max-width);
+    margin: 0 auto var(--space-16);
+    padding: 0 var(--space-6);
+  }
+
+  .article-cover figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    align-items: flex-start;
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border-light);
+    font-family: var(--font-interface);
+    font-size: var(--text-meta);
+    color: var(--color-muted-gray);
+    max-width: var(--reading-width);
+  }
+
+  .caption-text {
+    display: flex;
+    gap: var(--space-3);
+    align-items: baseline;
+  }
+
+  .caption-label {
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.6875rem;
+    color: var(--accent, var(--color-primary-red));
+    flex-shrink: 0;
+  }
+
+  .caption-description {
+    line-height: 1.4;
+  }
+
+  .caption-attribution {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-size: 0.75rem;
+    color: var(--color-muted-gray);
+    margin-top: var(--space-1);
+    padding-left: var(--space-10);
+  }
+
+  .attribution-creator,
+  .attribution-date,
+  .attribution-license {
+    display: inline-block;
+  }
+
+  .attribution-creator::after,
+  .attribution-date::after {
+    content: ' ·';
+    margin-right: var(--space-1);
+  }
+
+  .attribution-license {
+    font-weight: 600;
+  }
+
+  .attribution-source,
+  .attribution-license-link {
+    color: var(--color-text-black);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 1px;
+    transition: color var(--transition-fast);
+  }
+
+  .attribution-source:hover,
+  .attribution-license-link:hover {
+    color: var(--accent, var(--color-primary-red));
+  }
+
+  /* Body + TOC */
+  .article-layout {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 var(--space-6) var(--space-16);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+
+  .article-layout > .article-body {
+    min-width: 0;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .body-kicker {
+    display: block;
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent, var(--color-primary-red));
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  @media (min-width: 1280px) {
+    .article-layout {
+      grid-template-columns: minmax(0, var(--reading-width)) 240px;
+      gap: var(--space-24);
+    }
+  }
+
+  /* Footer */
+  .article-footer {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-12) var(--space-6) 0;
+  }
+
+  .article-footer-container {
+    max-width: var(--reading-width);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    border-top: 2px solid var(--color-text-black);
+    padding-top: var(--space-8);
+  }
+
+  .article-endmark {
+    font-size: 0.75rem;
+    color: var(--accent, var(--color-primary-red));
+    letter-spacing: 0.4em;
+  }
+
+  .article-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .actions-label {
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted-gray);
+  }
+
+  .article-navigation {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--color-border-light);
+    border-top: 1px solid var(--color-border-light);
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  @media (min-width: 768px) {
+    .article-navigation {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .article-nav-link {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6) 0;
+    background: var(--color-cream-bg);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .article-nav-link:hover .nav-title {
+    color: var(--accent, var(--color-primary-red));
+  }
+
+  .article-nav-link.next {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .nav-spacer {
+    display: block;
+    background: var(--color-cream-bg);
+  }
+
+  .nav-label {
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    color: var(--color-muted-gray);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+  }
+
+  .nav-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.0625rem, 1.8vw, 1.3125rem);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-text-black);
+    transition: color var(--transition-fast);
+    text-wrap: balance;
+  }
+
+  .article-back {
+    padding-top: var(--space-2);
+  }
+
+  .back-link {
+    font-family: var(--font-interface);
+    font-size: var(--text-meta);
+    color: var(--color-text-black);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-text-black);
+    padding-bottom: 1px;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .back-link:hover {
+    color: var(--accent, var(--color-primary-red));
+    border-color: var(--accent, var(--color-primary-red));
+  }
+</style>

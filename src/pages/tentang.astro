@@ -1,0 +1,341 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE, BELA_NEGARA_VALUES } from '../config/site';
+import '../styles/global.css';
+---
+
+<BaseLayout title="Tentang" description="Tentang kampanye edukasi Bela Negara dan tujuan proyek ini.">
+  <Header />
+
+  <main id="main-content">
+    <section class="about-page">
+      <div class="about-page-container">
+        <header class="about-header">
+          <span class="about-kicker">Tentang publikasi</span>
+          <h1 class="about-title">Kampanye kecil tentang cara mencintai Indonesia.</h1>
+          <p class="about-subtitle">
+            Website ini merupakan bagian dari tugas mandiri SiOBEL Bela Negara di Universitas Pembangunan Nasional Veteran Jawa Timur — disusun sebagai publikasi editorial, bukan situs resmi.
+          </p>
+        </header>
+
+        <div class="about-body">
+          <article class="about-content">
+            <section class="about-section">
+              <div class="section-index" aria-hidden="true">01</div>
+              <div class="section-content">
+               <h2 class="about-section-title">Tujuan</h2>
+                <p class="about-text">
+                  Edisi Desember 2026 — "Memaknai Kembali Indonesia" — menyajikan lima perspektif tentang nilai-nilai Bela Negara melalui isu-isu kontemporer yang relevan dengan kehidupan sehari-hari mahasiswa Indonesia. Konten ini merupakan bagian dari tugas mandiri SiOBEL Bela Negara di UPN Veteran Jawa Timur.
+                </p>
+              </div>
+            </section>
+
+             <section class="about-section">
+              <div class="section-index" aria-hidden="true">02</div>
+              <div class="section-content">
+                <h2 class="about-section-title">Lima nilai dasar Bela Negara</h2>
+                <p class="about-text">
+                  Bela Negara dalam konstitusi Indonesia didasarkan pada lima nilai fundamental:
+                </p>
+                <ol class="values-list" style="margin-top: 1rem;">
+                  <li class="values-item">
+                    <span class="values-number">01</span>
+                    <span class="values-name">Cinta Tanah Air</span>
+                  </li>
+                  <li class="values-item">
+                    <span class="values-number">02</span>
+                    <span class="values-name">Sadar Berbangsa dan Bernegara</span>
+                  </li>
+                  <li class="values-item">
+                    <span class="values-number">03</span>
+                    <span class="values-name">Setia pada Pancasila sebagai Ideologi Negara</span>
+                  </li>
+                  <li class="values-item">
+                    <span class="values-number">04</span>
+                    <span class="values-name">Rela Berkorban untuk Bangsa dan Negara</span>
+                  </li>
+                  <li class="values-item">
+                    <span class="values-number">05</span>
+                    <span class="values-name">Memiliki Kemampuan Awal Bela Negara</span>
+                  </li>
+                </ol>
+              </div>
+            </section>
+
+            <section class="about-section">
+              <div class="section-index" aria-hidden="true">03</div>
+              <div class="section-content">
+                <h2 class="about-section-title">Lima perspektif dalam edisi ini</h2>
+                <p class="about-text">
+                  Edisi Desember 2026 mengeksplorasi tema-tema kontemporer melalui lima artikel editorial:
+                </p>
+                <ol class="values-list" style="margin-top: 1rem;">
+                  {BELA_NEGARA_VALUES.map((item) => (
+                    <li class="values-item">
+                      <span class="values-number">{String(item.number).padStart(2, '0')}</span>
+                      <div class="values-content">
+                        <span class="values-name">{item.value}</span>
+                        <a href={`/artikel/${item.slug}/`} class="values-link">Baca artikel</a>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </section>
+
+            <section class="about-section">
+              <div class="section-index" aria-hidden="true">04</div>
+              <div class="section-content">
+                <h2 class="about-section-title">Alur distribusi</h2>
+                <p class="about-text">
+                  Konten didistribusikan melalui dua kanal utama: Instagram dan website ini. Setiap artikel dilengkapi dengan carousel Instagram yang memperkenalkan ringkasan artikel, kemudian mengarahkan pembaca ke website untuk membaca artikel lengkap melalui tautan atau QR code.
+                </p>
+              </div>
+            </section>
+
+            <section class="about-section">
+              <div class="section-index" aria-hidden="true">05</div>
+              <div class="section-content">
+                <h2 class="about-section-title">Penulis</h2>
+                <div class="author-card">
+                  <p class="author-name">{SITE.author.name}</p>
+                  <p class="author-program">{SITE.author.program}</p>
+                  <p class="author-institution">{SITE.author.institution}</p>
+                  {SITE.author.instagram && (
+                    <p class="author-instagram">
+                      <a href={`https://instagram.com/${SITE.author.instagram}`} target="_blank" rel="noopener noreferrer">
+                        @{SITE.author.instagram}
+                      </a>
+                    </p>
+                  )}
+                </div>
+              </div>
+            </section>
+
+            <section class="about-section">
+              <div class="section-index" aria-hidden="true">06</div>
+              <div class="section-content">
+                <h2 class="about-section-title">Disclaimer</h2>
+                <p class="about-text disclaimer-text">
+                  Website ini merupakan proyek edukasi mahasiswa dan bukan situs resmi pemerintah maupun UPN Veteran Jawa Timur. Konten yang disajikan bertujuan edukatif dan tidak bermaksud menggantikan informasi resmi dari lembaga pemerintah terkait.
+                </p>
+              </div>
+            </section>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .about-page {
+    padding: var(--space-8) var(--space-6) var(--space-32);
+  }
+
+  .about-page-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+
+  .about-header {
+    max-width: 52rem;
+    padding: var(--space-8) 0 var(--space-16);
+    border-bottom: 2px solid var(--color-text-black);
+    margin-bottom: var(--space-16);
+  }
+
+  .about-kicker {
+    display: inline-block;
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-primary-red);
+    margin-bottom: var(--space-6);
+  }
+
+  .about-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: var(--color-text-black);
+    margin: 0 0 var(--space-6) 0;
+    text-wrap: balance;
+  }
+
+  .about-subtitle {
+    font-family: var(--font-body);
+    font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--color-muted-gray);
+    margin: 0;
+    max-width: 40em;
+  }
+
+  .about-content {
+    max-width: var(--max-width);
+  }
+
+  .about-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    padding: var(--space-8) 0;
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .section-index {
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-primary-red);
+    padding-top: 0.5em;
+  }
+
+  .about-section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--color-text-black);
+    margin: 0 0 var(--space-4) 0;
+  }
+
+  .about-text {
+    font-family: var(--font-body);
+    font-size: clamp(1.0625rem, 1.4vw, 1.125rem);
+    line-height: 1.75;
+    color: var(--color-text-black);
+    margin: 0;
+    max-width: 42em;
+  }
+
+  .values-list {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-4) 0 0;
+    border-top: 1px solid var(--color-text-black);
+  }
+
+  .values-item {
+    display: flex;
+    gap: var(--space-6);
+    align-items: baseline;
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .values-number {
+    flex-shrink: 0;
+    font-family: var(--font-interface);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-primary-red);
+    width: 2rem;
+  }
+
+  .values-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-6);
+    justify-content: space-between;
+    flex: 1;
+  }
+
+  .values-name {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-text-black);
+  }
+
+  .values-link {
+    font-family: var(--font-interface);
+    font-size: var(--text-meta);
+    color: var(--color-text-black);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-text-black);
+    padding-bottom: 1px;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .values-link::after {
+    content: " →";
+  }
+
+  .values-link:hover {
+    color: var(--color-primary-red);
+    border-color: var(--color-primary-red);
+  }
+
+  .author-card {
+    background: var(--color-surface-white);
+    border: 1px solid var(--color-border-light);
+    border-left: 3px solid var(--color-primary-red);
+    padding: var(--space-6) var(--space-8);
+    margin-top: var(--space-2);
+    max-width: 32rem;
+  }
+
+  .author-name {
+    font-family: var(--font-heading);
+    font-size: 1.375rem;
+    font-weight: 600;
+    color: var(--color-text-black);
+    margin: 0 0 var(--space-2) 0;
+  }
+
+  .author-program,
+  .author-institution {
+    font-family: var(--font-interface);
+    font-size: var(--text-interface);
+    color: var(--color-muted-gray);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .author-instagram {
+    margin: var(--space-4) 0 0 0;
+  }
+
+  .author-instagram a {
+    font-family: var(--font-interface);
+    font-size: var(--text-interface);
+    color: var(--color-primary-red);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .disclaimer-text {
+    font-size: var(--text-interface);
+    color: var(--color-muted-gray);
+    font-family: var(--font-interface);
+    line-height: 1.7;
+    padding: var(--space-6);
+    background: var(--color-surface-white);
+    border: 1px solid var(--color-border-light);
+  }
+
+  @media (min-width: 768px) {
+    .about-section {
+      grid-template-columns: 5rem 1fr;
+      gap: var(--space-8);
+      padding: var(--space-12) 0;
+    }
+
+    .about-page {
+      padding-top: var(--space-12);
+    }
+  }
+</style>

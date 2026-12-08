@@ -1,0 +1,307 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import EditorialImage from '../../components/EditorialImage.astro';
+import { getCollection } from 'astro:content';
+import '../../styles/global.css';
+
+const articles = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Artikel" description="Lima artikel edukatif tentang nilai-nilai Bela Negara untuk mahasiswa dan masyarakat umum.">
+  <Header />
+
+  <main id="main-content">
+    <section class="index-page">
+      <div class="index-container">
+        <header class="index-header">
+          <h1 class="index-title">Daftar isi</h1>
+          <p class="index-deck">
+            Lima nilai dasar Bela Negara, masing-masing dibaca lewat satu persoalan yang dekat dengan kehidupan mahasiswa.
+          </p>
+          <dl class="index-stats">
+            <div><dt>Edisi</dt><dd>01 · 2026</dd></div>
+            <div><dt>Artikel</dt><dd>05</dd></div>
+            <div><dt>Waktu baca</dt><dd>± 25 menit</dd></div>
+          </dl>
+        </header>
+
+        <div class="index-list">
+          {articles.map((article) => (
+            <article class="index-item">
+              <a href={`/artikel/${article.id}/`} class="index-link">
+                <span class="index-number" aria-hidden="true">{String(article.data.fundamentalValueNumber).padStart(2, '0')}</span>
+
+                <div class="index-body">
+                  <div class="index-meta">
+                    <span class="index-value">{article.data.fundamentalValue}</span>
+                    <span class="index-sep" aria-hidden="true">·</span>
+                    <span>{article.data.readingTime}</span>
+                  </div>
+                  <h2 class="index-item-title">{article.data.title}</h2>
+                  <p class="index-item-deck">{article.data.subtitle}</p>
+                  <span class="index-cta" aria-hidden="true">Baca artikel →</span>
+                </div>
+
+                <div class="index-thumb">
+                  <EditorialImage
+                    src={`/images/artikel-${String(article.data.fundamentalValueNumber).padStart(2, '0')}.jpg`}
+                    alt={article.data.coverAlt}
+                    number={article.data.fundamentalValueNumber}
+                    label={article.data.fundamentalValue}
+                    variant="thumb"
+                  />
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+
+        <div class="index-note">
+          <span class="index-note-label">Catatan</span>
+          <p>
+            Seluruh artikel ditulis untuk pembaca umum, tanpa prasyarat pengetahuan khusus. Setiap artikel dapat dibaca secara terpisah.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .index-page {
+    padding: var(--space-12) var(--space-6) var(--space-24);
+  }
+
+  .index-container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+  }
+
+  .index-header {
+    max-width: 46rem;
+    padding-bottom: var(--space-12);
+    border-bottom: 2px solid var(--color-text-black);
+    margin-bottom: var(--space-4);
+  }
+
+  .index-kicker {
+    display: block;
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-primary-red);
+    margin-bottom: var(--space-4);
+  }
+
+  .index-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.75rem, 7vw, 5.5rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin: 0 0 var(--space-6);
+  }
+
+  .index-deck {
+    font-family: var(--font-body);
+    font-size: clamp(1.0625rem, 1.7vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--color-muted-gray);
+    margin: 0;
+    max-width: 34em;
+  }
+
+  .index-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .index-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    margin: var(--space-8) 0 0;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  .index-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .index-stats dt {
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted-gray);
+  }
+
+  .index-stats dd {
+    font-family: var(--font-heading);
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1;
+    margin: 0;
+  }
+
+  .index-item {
+    border-bottom: 1px solid var(--color-border-light);
+  }
+
+  .index-link {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: var(--space-4);
+    padding: var(--space-8) 0;
+    text-decoration: none;
+    color: inherit;
+    align-items: start;
+  }
+
+  .index-number {
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-muted-gray);
+    padding-top: 0.35em;
+    transition: color var(--transition-fast);
+  }
+
+  .index-link:hover .index-number {
+    color: var(--color-primary-red);
+  }
+
+  .index-body {
+    min-width: 0;
+  }
+
+  .index-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted-gray);
+    margin-bottom: var(--space-3);
+  }
+
+  .index-value {
+    color: var(--color-text-black);
+    font-weight: 600;
+  }
+
+  .index-sep {
+    color: var(--color-border-light);
+  }
+
+  .index-item-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.018em;
+    margin: 0 0 var(--space-3);
+    max-width: 20em;
+    text-wrap: balance;
+    transition: color var(--transition-fast);
+  }
+
+  .index-link:hover .index-item-title {
+    color: var(--color-primary-red);
+  }
+
+  .index-item-deck {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--color-muted-gray);
+    margin: 0 0 var(--space-4);
+    max-width: 36em;
+  }
+
+  .index-cta {
+    font-family: var(--font-interface);
+    font-size: var(--text-meta);
+    font-weight: 600;
+    color: var(--color-text-black);
+  }
+
+  .index-thumb {
+    display: none;
+    width: 13rem;
+    flex-shrink: 0;
+  }
+
+  .index-note {
+    margin-top: var(--space-16);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-text-black);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    max-width: 46rem;
+  }
+
+  .index-note-label {
+    font-family: var(--font-interface);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-primary-red);
+  }
+
+  .index-note p {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--color-muted-gray);
+    margin: 0;
+  }
+
+  @media (min-width: 768px) {
+    .index-page {
+      padding: var(--space-16) var(--space-8) var(--space-32);
+    }
+
+    .index-link {
+      grid-template-columns: 3.5rem 1fr 13rem;
+      gap: var(--space-8);
+      padding: var(--space-10, 2.5rem) 0;
+      align-items: center;
+    }
+
+    .index-thumb {
+      display: block;
+    }
+
+    .index-note {
+      grid-template-columns: 8rem 1fr;
+      gap: var(--space-6);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .index-link {
+      grid-template-columns: 4.5rem 1fr 16rem;
+    }
+
+    .index-thumb {
+      width: 16rem;
+    }
+  }
+</style>
